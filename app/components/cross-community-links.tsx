@@ -18,7 +18,7 @@ const titleClass = cn(
 
 export default function CrossCommunityLinks({ currentCommunity, location }: CrossCommunityLinksProps) {
   const skyeCanyonCommunities = [
-    { name: 'Arroyo at Skyeview Homes', href: '/', anchorText: 'Arroyo at Skyeview Homes: Townhomes starting at $392,640' },
+    { name: 'Arroyo at Skyeview Homes', href: '/arroyo-at-skyeview/available-homes', anchorText: 'Arroyo at Skyeview Homes: Townhomes starting at $392,640' },
     { name: 'Sierra at Skyeview', href: '/sierra-at-skyeview', anchorText: 'Sierra at Skyeview: New construction in Skye Canyon' },
     { name: 'Terra at Skyeview', href: '/terra-at-skyeview', anchorText: 'Terra at Skyeview: Skye Canyon townhomes' },
     { name: 'Eaglepointe at Skye Canyon', href: '/eaglepointe-skye-canyon', anchorText: 'Eaglepointe at Skye Canyon: Master-planned community' },

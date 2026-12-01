@@ -1,32 +1,6 @@
 import JsonLdScript from './json-ld-script'
-import { ARROYO_PRICE_LOW } from '@/lib/arroyo-inventory'
 import { ARROYO_JSON_LD_AREA_SERVED } from '@/lib/json-ld-area-served'
 import { JSON_LD_ORGANIZATION_ID, JSON_LD_WEBSITE_ID } from '@/lib/json-ld-entities'
-
-const COMMUNITY_PRODUCT_IMAGE = '/images/hero/luxury-hero-skye-canyon.webp'
-
-/**
- * Offer.price must be a number greater than zero.
- * A display range such as "$392,640 - $424,590" is not a price.
- * Returns the low end of "low - high", or a single amount. Returns null for
- * ceilings ("Under $300,000") and open ends ("$500,000+").
- */
-function startingOfferPrice(value: string): number | null {
-  const normalized = value.replace(/,/g, '').trim()
-  const range = normalized.match(/^\$?(\d+(?:\.\d+)?)\s*-\s*\$?(\d+(?:\.\d+)?)$/)
-  if (range) {
-    const low = Number(range[1])
-    const high = Number(range[2])
-    if (Number.isFinite(low) && low > 0 && Number.isFinite(high) && high >= low) {
-      return low
-    }
-    return null
-  }
-  const single = normalized.match(/^\$?(\d+(?:\.\d+)?)$/)
-  if (!single) return null
-  const amount = Number(single[1])
-  return Number.isFinite(amount) && amount > 0 ? amount : null
-}
 
 interface PageSchemasProps {
   pageType: 'homepage' | 'community' | 'blog' | 'about' | 'contact' | 'process' | 'neighborhood' | 'zip' | 'faq' | 'buyer-guide' | 'property-type'
@@ -592,7 +566,8 @@ export default function PageSchemas({
     }
   }
 
-  // ItemList Schema (for listings pages)
+  // ItemList Schema (for listings pages) — Residence, not Product.
+  // Product+Offer triggers Google Merchant Listings on a real-estate site.
   let itemListSchema: any = null
   if (pageType === 'property-type' || pageType === 'neighborhood' || pageType === 'zip') {
     itemListSchema = {
@@ -606,58 +581,21 @@ export default function PageSchemas({
           '@type': 'ListItem',
           position: 1,
           item: {
-            '@type': 'Product',
+            '@type': 'Residence',
             name: 'Arroyo at Skyeview Homes',
-            description: 'New construction townhomes in Skye Canyon, northwest Las Vegas, Nevada',
-            image: `${baseUrl}${COMMUNITY_PRODUCT_IMAGE}`,
-            url: baseUrl,
-            brand: {
-              '@type': 'Brand',
-              name: 'Arroyo at Skyeview Homes',
-            },
-            offers: {
-              '@type': 'Offer',
-              price: ARROYO_PRICE_LOW,
-              priceCurrency: 'USD',
-              availability: 'https://schema.org/InStock',
-              url: baseUrl,
+            description:
+              'New construction townhomes in Skye Canyon, northwest Las Vegas, Nevada (zip 89166).',
+            url: `${baseUrl}/arroyo-at-skyeview/available-homes`,
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Las Vegas',
+              addressRegion: 'NV',
+              postalCode: '89166',
+              addressCountry: 'US',
             },
           },
         },
       ],
-    }
-  }
-
-  // Product Schema (for homes/floor plans on relevant pages)
-  // Merchant listings require Offer.price as a number and a product image.
-  // A formatted range is invalid. Use the low end, which matches "from $392,640" on the page.
-  let productSchema: any = null
-  const offerPrice = priceRange ? startingOfferPrice(priceRange) : null
-  if (pageType === 'community' && communityName && offerPrice && isArroyoCommunityPage) {
-    productSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: communityName,
-      description: `${communityName} - ${description}`,
-      image: `${baseUrl}${COMMUNITY_PRODUCT_IMAGE}`,
-      url: fullUrl,
-      brand: {
-        '@type': 'Brand',
-        name: 'Arroyo at Skyeview Homes',
-      },
-      category: 'Real Estate',
-      offers: {
-        '@type': 'Offer',
-        price: offerPrice,
-        priceCurrency: 'USD',
-        availability: 'https://schema.org/InStock',
-        url: fullUrl,
-        seller: {
-          '@type': 'RealEstateAgent',
-          name: 'Dr. Jan Duffy',
-          telephone: '+1-702-903-4687',
-        },
-      },
     }
   }
 
@@ -687,7 +625,6 @@ export default function PageSchemas({
     ...(websiteSchema ? [websiteSchema] : []),
     ...(imageObjectSchema ? [imageObjectSchema] : []),
     ...(itemListSchema ? [itemListSchema] : []),
-    ...(productSchema ? [productSchema] : []),
   ]
 
   return (

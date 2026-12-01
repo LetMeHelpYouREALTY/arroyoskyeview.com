@@ -77,6 +77,11 @@ const nextConfig: NextConfig = {
       { source: '/sellers', destination: '/sellers/sell-to-buy-at-arroyo-skyeview', permanent: true },
       { source: '/find-your-new-home', destination: '/find-your-new-home/nevada/las-vegas-metro', permanent: true },
       { source: '/find-your-new-home/nevada', destination: '/find-your-new-home/nevada/las-vegas-metro', permanent: true },
+      // Hub URLs that 404'd in GSC — send to the real indexable child pages.
+      { source: '/arroyo-at-skyeview', destination: '/arroyo-at-skyeview/overview', permanent: true },
+      { source: '/homes', destination: '/homes/townhomes-las-vegas', permanent: true },
+      { source: '/buyers', destination: '/resources', permanent: true },
+      { source: '/blog', destination: '/blog/new-home-inventory-2x', permanent: true },
     ]
   },
   // Host canonicalization (HTTP→HTTPS, apex→www) stays in middleware.ts.

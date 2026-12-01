@@ -30,151 +30,102 @@ interface ProductSchemasProps {
   homes?: Home[]
 }
 
-const PRODUCT_IMAGE_FALLBACK = '/images/hero/luxury-hero-skye-canyon.webp'
+const LISTING_IMAGE_FALLBACK = '/images/hero/luxury-hero-skye-canyon.webp'
+const LISTINGS_URL = 'https://www.arroyoskyeview.com/arroyo-at-skyeview/available-homes'
+const FLOOR_PLANS_URL = 'https://www.arroyoskyeview.com/arroyo-at-skyeview/floor-plans'
 
-function productImage(baseUrl: string, image?: string): string {
-  if (!image) return `${baseUrl}${PRODUCT_IMAGE_FALLBACK}`
+function listingImage(baseUrl: string, image?: string): string {
+  if (!image) return `${baseUrl}${LISTING_IMAGE_FALLBACK}`
   return image.startsWith('http') ? image : `${baseUrl}${image}`
 }
 
+/**
+ * Emits RealEstateListing JSON-LD (not Product/Offer ecommerce markup).
+ * Product schema triggers Google Merchant Listings / product snippets on a
+ * real-estate site — the wrong vertical and a GSC noise source.
+ */
 export default function ProductSchemas({ floorPlans = [], homes = [] }: ProductSchemasProps) {
   const baseUrl = 'https://www.arroyoskyeview.com'
 
-  // Generate Product schemas for floor plans
   const floorPlanSchemas = floorPlans.map((plan) => ({
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': 'RealEstateListing',
     name: `${plan.name} Floor Plan - Arroyo at Skyeview Homes`,
     description: `The ${plan.name} floor plan at Arroyo at Skyeview Homes in Skye Canyon, northwest Las Vegas, Nevada (zip code 89166). ${plan.description}. ${plan.sqft} square feet, ${plan.bedrooms} bedrooms, ${plan.bathrooms} bathrooms, ${plan.parking}-bay garage.`,
-    brand: {
-      '@type': 'Brand',
-      name: 'Arroyo at Skyeview Homes',
-    },
-    image: productImage(baseUrl, plan.image),
-    category: 'Real Estate',
-    productID: `floor-plan-${plan.name.toLowerCase()}`,
-    sku: `FP-${plan.name.toUpperCase()}`,
+    url: FLOOR_PLANS_URL,
+    image: listingImage(baseUrl, plan.image),
     offers: {
       '@type': 'Offer',
       price: plan.price,
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      url: baseUrl,
+      businessFunction: 'https://schema.org/Sell',
+      url: FLOOR_PLANS_URL,
       seller: {
         '@type': 'RealEstateAgent',
         name: 'Dr. Jan Duffy',
         telephone: '+1-702-903-4687',
       },
     },
-    additionalProperty: [
-      {
-        '@type': 'PropertyValue',
-        name: 'Square Feet',
-        value: plan.sqft.toString(),
+    about: {
+      '@type': 'Apartment',
+      name: `${plan.name} Floor Plan`,
+      floorSize: {
+        '@type': 'QuantitativeValue',
+        value: plan.sqft,
         unitCode: 'FTK',
       },
-      {
-        '@type': 'PropertyValue',
-        name: 'Bedrooms',
-        value: plan.bedrooms.toString(),
+      numberOfRooms: plan.bedrooms,
+      numberOfBathroomsTotal: plan.bathrooms,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Las Vegas',
+        addressRegion: 'NV',
+        postalCode: '89166',
+        addressCountry: 'US',
       },
-      {
-        '@type': 'PropertyValue',
-        name: 'Bathrooms',
-        value: plan.bathrooms.toString(),
-      },
-      {
-        '@type': 'PropertyValue',
-        name: 'Parking Spaces',
-        value: plan.parking.toString(),
-      },
-      {
-        '@type': 'PropertyValue',
-        name: 'Location',
-        value: 'Skye Canyon, Las Vegas, NV 89166',
-      },
-    ],
+    },
   }))
 
-  // Generate Product schemas for available homes
   const homeSchemas = homes.map((home) => ({
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': 'RealEstateListing',
     name: `${home.floorPlan} - ${home.address}`,
     description: `Available new construction home at ${home.address} in Arroyo at Skyeview Homes, Skye Canyon, northwest Las Vegas, Nevada (zip code 89166). ${home.floorPlan} floor plan with ${home.sqft} square feet, ${home.bedrooms} bedrooms, ${home.bathrooms} bathrooms, ${home.parking}-bay garage. ${home.features.join(', ')}. ${home.completion}.`,
-    brand: {
-      '@type': 'Brand',
-      name: 'Arroyo at Skyeview Homes',
-    },
-    image: productImage(baseUrl, home.image),
-    category: 'Real Estate',
-    productID: `home-${home.lot.toLowerCase()}`,
-    sku: home.lot,
+    url: LISTINGS_URL,
+    image: listingImage(baseUrl, home.image),
     offers: {
       '@type': 'Offer',
       price: home.price,
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      url: baseUrl,
+      businessFunction: 'https://schema.org/Sell',
+      url: LISTINGS_URL,
       seller: {
         '@type': 'RealEstateAgent',
         name: 'Dr. Jan Duffy',
         telephone: '+1-702-903-4687',
       },
     },
-    additionalProperty: [
-      {
-        '@type': 'PropertyValue',
-        name: 'Address',
-        value: home.address,
-      },
-      {
-        '@type': 'PropertyValue',
-        name: 'Lot Number',
-        value: home.lot,
-      },
-      {
-        '@type': 'PropertyValue',
-        name: 'Floor Plan',
-        value: home.floorPlan,
-      },
-      {
-        '@type': 'PropertyValue',
-        name: 'Square Feet',
-        value: home.sqft.toString(),
+    about: {
+      '@type': 'Apartment',
+      name: `${home.floorPlan} at ${home.address}`,
+      floorSize: {
+        '@type': 'QuantitativeValue',
+        value: home.sqft,
         unitCode: 'FTK',
       },
-      {
-        '@type': 'PropertyValue',
-        name: 'Bedrooms',
-        value: home.bedrooms.toString(),
+      numberOfRooms: home.bedrooms,
+      numberOfBathroomsTotal: home.bathrooms,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: home.address,
+        addressLocality: 'Las Vegas',
+        addressRegion: 'NV',
+        postalCode: '89166',
+        addressCountry: 'US',
       },
-      {
-        '@type': 'PropertyValue',
-        name: 'Bathrooms',
-        value: home.bathrooms.toString(),
-      },
-      {
-        '@type': 'PropertyValue',
-        name: 'Parking Spaces',
-        value: home.parking.toString(),
-      },
-      {
-        '@type': 'PropertyValue',
-        name: 'Completion Date',
-        value: home.completion,
-      },
-      {
-        '@type': 'PropertyValue',
-        name: 'Features',
-        value: home.features.join(', '),
-      },
-      {
-        '@type': 'PropertyValue',
-        name: 'Location',
-        value: 'Skye Canyon, Las Vegas, NV 89166',
-      },
-    ],
+    },
   }))
 
   const allSchemas = [...floorPlanSchemas, ...homeSchemas]
@@ -187,12 +138,11 @@ export default function ProductSchemas({ floorPlans = [], homes = [] }: ProductS
     <>
       {allSchemas.map((schema, index) => (
         <JsonLdScript
-          key={`product-schema-${index}`}
-          id={`product-schema-${index}`}
+          key={`listing-schema-${index}`}
+          id={`listing-schema-${index}`}
           data={schema}
         />
       ))}
     </>
   )
 }
-
