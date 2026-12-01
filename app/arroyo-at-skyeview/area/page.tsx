@@ -4,6 +4,8 @@ import LuxuryPageHero from '../../components/luxury-page-hero'
 import ArroyoHubNav from '../../components/arroyo-hub-nav'
 import AreaInformation from '../../components/area-information'
 import NeighborhoodLinksSection from '../../components/neighborhood-links-section'
+import HubEngagementCtas from '../../components/hub-engagement-ctas'
+import CalendlyAfterListings from '../../components/calendly-after-listings'
 import MarketingPageShell from '../../components/marketing-page-shell'
 import PageSchemas from '../../components/page-schemas'
 import { PageContent } from '../../components/page-section'
@@ -63,6 +65,7 @@ export default function ArroyoAreaPage() {
         title="Area & Schools"
         subtitle="Northwest Las Vegas living with nearby public schools, Skye Canyon amenities, and Red Rock Canyon in your backyard."
       >
+        <HubEngagementCtas location="area_hero" />
         <p className="mt-6 max-w-2xl text-sm text-luxury-sand">
           For a deeper zip-level market profile, see our{' '}
           <Link href="/areas/zip-89166" className="font-medium text-luxury-champagne underline underline-offset-2 hover:text-luxury-ivory">
@@ -76,6 +79,7 @@ export default function ArroyoAreaPage() {
         <AreaInformation />
       </PageContent>
       <NeighborhoodLinksSection location="Skye Canyon" zipCode="89166" />
+      <CalendlyAfterListings />
     </MarketingPageShell>
   )
 }

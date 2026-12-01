@@ -1,8 +1,12 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { trackPhoneClick, trackCTAClick } from './analytics-tracker'
+import CalendlyLinkWidget from './calendly-link-widget'
+import { CALENDLY_SHOWING_URL } from '@/lib/calendly'
 
 interface TakenHome {
   id: string
@@ -153,12 +157,36 @@ export default function AlreadyTaken() {
                 </div>
               )}
 
-              <Button variant="outline" className={cn('min-h-10 w-full')}>
-                Call for Available Homes
-              </Button>
-              <Button variant="ghost" className="mt-2 min-h-10 w-full">
-                View Details
-              </Button>
+              <div className="flex flex-col gap-2">
+                <Button asChild className={cn('min-h-11 w-full font-semibold')}>
+                  <a
+                    href="tel:7029034687"
+                    onClick={() => {
+                      trackPhoneClick('702-903-4687', `taken_home_${home.lot}`)
+                      trackCTAClick('Call for similar homes', 'already_taken_card')
+                    }}
+                  >
+                    Call for similar homes
+                  </a>
+                </Button>
+                <CalendlyLinkWidget
+                  text="Book a showing on open lots"
+                  url={CALENDLY_SHOWING_URL}
+                  medium={`taken_home_${home.lot}`}
+                  className={cn(
+                    'inline-flex min-h-11 w-full items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-semibold text-foreground',
+                    'transition-colors hover:bg-muted',
+                  )}
+                />
+                <Button asChild variant="ghost" className="min-h-10 w-full">
+                  <Link
+                    href="/arroyo-at-skyeview/available-homes"
+                    onClick={() => trackCTAClick('See available homes', 'already_taken_card')}
+                  >
+                    See available homes
+                  </Link>
+                </Button>
+              </div>
             </div>
           </div>
         ))}

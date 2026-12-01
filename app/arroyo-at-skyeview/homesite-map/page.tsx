@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import LuxuryPageHero from '../../components/luxury-page-hero'
 import ArroyoHubNav from '../../components/arroyo-hub-nav'
 import HomesiteMap from '../../components/homesite-map'
+import HubEngagementCtas from '../../components/hub-engagement-ctas'
+import CalendlyAfterListings from '../../components/calendly-after-listings'
 import MarketingPageShell from '../../components/marketing-page-shell'
 import PageSchemas from '../../components/page-schemas'
 import { PageContent } from '../../components/page-section'
@@ -56,11 +58,14 @@ export default function ArroyoHomesiteMapPage() {
         eyebrow="Arroyo at Skyeview · Skye Canyon 89166"
         title="Homesite Map"
         subtitle="See lot positions, end units, and courtyard entries across the Arroyo at Skyeview community."
-      />
+      >
+        <HubEngagementCtas location="homesite_map_hero" />
+      </LuxuryPageHero>
       <ArroyoHubNav currentPath={PATH} />
       <PageContent>
         <HomesiteMap />
       </PageContent>
+      <CalendlyAfterListings />
     </MarketingPageShell>
   )
 }
