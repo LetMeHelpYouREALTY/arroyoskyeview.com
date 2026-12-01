@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
 import RealScoutOfficeWidget from './realscout-office-widget'
 import CalendlyAfterListings from './calendly-after-listings'
 import DrJanPortrait from './dr-jan-portrait'
-import { REALSCOUT_PRICE_BANDS_ROUTE_PATHS } from '@/lib/realscout-config'
+import { shouldShowBannerRealScout } from '@/lib/realscout-config'
 
 interface DrJanCTABannerProps {
   context?: string
@@ -23,8 +23,7 @@ export default function DrJanCTABanner({ context = '' }: DrJanCTABannerProps) {
   const phoneNumber = '(702) 903-4687'
   const telLink = `tel:7029034687`
   const smsLink = `sms:7029034687`
-  const showInlineListings =
-    pathname == null || !REALSCOUT_PRICE_BANDS_ROUTE_PATHS.has(pathname)
+  const showInlineListings = shouldShowBannerRealScout(pathname)
 
   const handlePhoneClick = () => {
     if (currentCTA.type === 'call') {

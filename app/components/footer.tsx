@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { SITE_CONTACT } from '@/lib/site-contact'
 import DrJanPortrait from './dr-jan-portrait'
 import { trackPhoneClick, trackSmsClick } from './analytics-tracker'
+import { shouldShowFooterRealScout } from '@/lib/realscout-config'
 import RealScoutOfficeWidget from './realscout-office-widget'
 import CalendlyAfterListings from './calendly-after-listings'
 
@@ -13,19 +14,9 @@ type FooterProps = {
   suppressRealScout?: boolean
 }
 
-const FOOTER_REALSCOUT_FALLBACK_PATHS = new Set([
-  '/legal',
-  '/privacy-policy',
-  '/terms-of-use',
-  '/accessibility',
-])
-
 export default function Footer({ suppressRealScout = false }: FooterProps) {
   const pathname = usePathname()
-  const showFooterRealScout =
-    !suppressRealScout &&
-    pathname != null &&
-    FOOTER_REALSCOUT_FALLBACK_PATHS.has(pathname)
+  const showFooterRealScout = shouldShowFooterRealScout(pathname, suppressRealScout)
   const communities = [
     {
       name: 'Arroyo at Skyeview',

@@ -3,6 +3,8 @@ import LuxuryPageHero from '../../components/luxury-page-hero'
 import ArroyoHubNav from '../../components/arroyo-hub-nav'
 import AvailableHomes from '../../components/available-homes'
 import AlreadyTaken from '../../components/already-taken'
+import RealScoutOfficeWidget from '../../components/realscout-office-widget'
+import CalendlyAfterListings from '../../components/calendly-after-listings'
 import MarketingPageShell from '../../components/marketing-page-shell'
 import PageSchemas from '../../components/page-schemas'
 import ProductSchemas from '../../components/product-schemas'
@@ -78,6 +80,11 @@ export default function ArroyoAvailableHomesPage() {
           <AlreadyTaken />
         </div>
       </PageContent>
+      <RealScoutOfficeWidget
+        heading="Compare more Las Vegas MLS listings"
+        description="After Arroyo inventory, browse live MLS options with Dr. Jan Duffy — she represents buyers, not the builder."
+      />
+      <CalendlyAfterListings />
     </MarketingPageShell>
   )
 }

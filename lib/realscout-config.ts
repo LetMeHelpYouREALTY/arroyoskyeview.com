@@ -1,7 +1,15 @@
 /**
  * RealScout embed: office listings widget (realscout-office-listings).
  * The widget script loads when a listings block nears the viewport (not on first paint).
+ *
+ * Placement policy (one MLS surface per page — never double-embed):
+ * 1. Price-band pages → RealScoutOfficePriceBands only
+ * 2. Pages with DrJanCTABanner → inline RealScoutOfficeWidget (banner skips price-band routes)
+ * 3. Arroyo hub inventory pages → dedicated inline widget under primary content
+ * 4. Footer fallback → only hub/conversion gaps that have neither of the above
+ * 5. Legal / policy → never
  */
+
 export const REALSCOUT_AGENT_ENCODED_ID =
   process.env.NEXT_PUBLIC_REALSCOUT_AGENT_ENCODED_ID ?? 'QWdlbnQtMjI1MDUw'
 
@@ -63,11 +71,11 @@ export const REALSCOUT_OFFICE_PRICE_BANDS: RealScoutPriceBand[] = [
 ]
 
 /**
- * Routes that render `RealScoutOfficePriceBands` (multi-band MLS). The footer
- * omits the default single-band RealScout strip on these paths to avoid duplicate
- * embeds. Add a path when you place `<RealScoutOfficePriceBands />` on a page.
+ * Routes that render `RealScoutOfficePriceBands` (multi-band MLS).
+ * Banner inline widget + footer fallback must skip these.
  */
 export const REALSCOUT_PRICE_BANDS_ROUTE_PATHS: ReadonlySet<string> = new Set([
+  '/',
   '/sierra-at-skyeview',
   '/terra-at-skyeview',
   '/ironwood',
@@ -75,3 +83,61 @@ export const REALSCOUT_PRICE_BANDS_ROUTE_PATHS: ReadonlySet<string> = new Set([
   '/eaglepointe-skye-canyon',
   '/homebuying-process',
 ])
+
+/** Never mount MLS office listings (policy / compliance pages). */
+export const REALSCOUT_WIDGET_EXCLUDED_PATHS: ReadonlySet<string> = new Set([
+  '/legal',
+  '/privacy-policy',
+  '/terms-of-use',
+  '/accessibility',
+])
+
+/**
+ * Arroyo hub pages that mount a dedicated inline office widget under primary
+ * inventory/content (not via DrJanCTABanner).
+ */
+export const REALSCOUT_ARROYO_INLINE_PATHS: ReadonlySet<string> = new Set([
+  '/arroyo-at-skyeview/available-homes',
+  '/arroyo-at-skyeview/floor-plans',
+  '/arroyo-at-skyeview/overview',
+])
+
+/**
+ * Marketing pages without DrJanCTABanner / price bands / Arroyo inline widget.
+ * Footer supplies a single MLS strip here only.
+ */
+export const REALSCOUT_FOOTER_FALLBACK_PATHS: ReadonlySet<string> = new Set([
+  '/arroyo-at-skyeview/area',
+  '/arroyo-at-skyeview/homesite-map',
+  '/work-with-dr-jan',
+  '/sellers/sell-to-buy-at-arroyo-skyeview',
+])
+
+export function isRealScoutExcludedPath(pathname: string | null): boolean {
+  return pathname != null && REALSCOUT_WIDGET_EXCLUDED_PATHS.has(pathname)
+}
+
+export function isRealScoutPriceBandsPath(pathname: string | null): boolean {
+  return pathname != null && REALSCOUT_PRICE_BANDS_ROUTE_PATHS.has(pathname)
+}
+
+/** DrJanCTABanner may show its inline office widget. */
+export function shouldShowBannerRealScout(pathname: string | null): boolean {
+  if (pathname == null) return true
+  if (isRealScoutExcludedPath(pathname)) return false
+  if (isRealScoutPriceBandsPath(pathname)) return false
+  if (REALSCOUT_ARROYO_INLINE_PATHS.has(pathname)) return false
+  return true
+}
+
+/** Footer may show its office-widget fallback strip. */
+export function shouldShowFooterRealScout(
+  pathname: string | null,
+  suppressRealScout = false,
+): boolean {
+  if (suppressRealScout || pathname == null) return false
+  if (isRealScoutExcludedPath(pathname)) return false
+  if (isRealScoutPriceBandsPath(pathname)) return false
+  if (REALSCOUT_ARROYO_INLINE_PATHS.has(pathname)) return false
+  return REALSCOUT_FOOTER_FALLBACK_PATHS.has(pathname)
+}

@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import LuxuryPageHero from '../../components/luxury-page-hero'
 import ArroyoHubNav from '../../components/arroyo-hub-nav'
 import FloorPlans from '../../components/floor-plans'
+import RealScoutOfficeWidget from '../../components/realscout-office-widget'
+import CalendlyAfterListings from '../../components/calendly-after-listings'
 import MarketingPageShell from '../../components/marketing-page-shell'
 import PageSchemas from '../../components/page-schemas'
 import ProductSchemas from '../../components/product-schemas'
@@ -70,6 +72,11 @@ export default function ArroyoFloorPlansPage() {
       <PageContent>
         <FloorPlans />
       </PageContent>
+      <RealScoutOfficeWidget
+        heading="See live homes that match these plans"
+        description="Compare Arroyo floor plans above, then browse MLS listings with buyer representation from Dr. Jan Duffy."
+      />
+      <CalendlyAfterListings />
     </MarketingPageShell>
   )
 }

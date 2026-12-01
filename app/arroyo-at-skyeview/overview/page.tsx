@@ -3,6 +3,8 @@ import Link from 'next/link'
 import LuxuryPageHero from '../../components/luxury-page-hero'
 import ArroyoHubNav from '../../components/arroyo-hub-nav'
 import Overview from '../../components/overview'
+import RealScoutOfficeWidget from '../../components/realscout-office-widget'
+import CalendlyAfterListings from '../../components/calendly-after-listings'
 import CommunityContentExpansion from '../../components/community-content-expansion'
 import CrossCommunityLinks from '../../components/cross-community-links'
 import MarketingPageShell from '../../components/marketing-page-shell'
@@ -113,6 +115,11 @@ export default function ArroyoOverviewPage() {
         ]}
       />
       <CrossCommunityLinks currentCommunity="Arroyo at Skyeview" location="Skye Canyon" />
+      <RealScoutOfficeWidget
+        heading="Browse Las Vegas area listings"
+        description="Explore live MLS inventory while you learn Arroyo at Skyeview — Dr. Jan Duffy represents buyers, not the builder."
+      />
+      <CalendlyAfterListings />
     </MarketingPageShell>
   )
 }
