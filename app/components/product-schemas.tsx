@@ -75,7 +75,7 @@ export default function ProductSchemas({ floorPlans = [], homes = [] }: ProductS
         value: plan.sqft,
         unitCode: 'FTK',
       },
-      numberOfRooms: plan.bedrooms,
+      numberOfBedrooms: plan.bedrooms,
       numberOfBathroomsTotal: plan.bathrooms,
       address: {
         '@type': 'PostalAddress',
@@ -115,7 +115,7 @@ export default function ProductSchemas({ floorPlans = [], homes = [] }: ProductS
         value: home.sqft,
         unitCode: 'FTK',
       },
-      numberOfRooms: home.bedrooms,
+      numberOfBedrooms: home.bedrooms,
       numberOfBathroomsTotal: home.bathrooms,
       address: {
         '@type': 'PostalAddress',
