@@ -16,8 +16,13 @@ export function middleware(request: NextRequest) {
   const canonicalDomain = 'www.arroyoskyeview.com'
   const canonicalProtocol = 'https:'
   
-  // Skip redirects for localhost (development)
-  if (hostname.includes('localhost') || hostname.includes('127.0.0.1')) {
+  // Skip redirects for local dev and Vercel preview / deployment hosts.
+  // Without this, *.vercel.app previews 301 to production www and hide branch changes.
+  if (
+    hostname.includes('localhost') ||
+    hostname.includes('127.0.0.1') ||
+    hostname.endsWith('.vercel.app')
+  ) {
     return NextResponse.next()
   }
   
