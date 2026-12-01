@@ -3,6 +3,7 @@ import PurpleSaleBanner from './purple-sale-banner'
 import Header from './header'
 import Footer from './footer'
 import DrJanContactCard from './dr-jan-contact-card'
+import StickyPhoneCTA from './sticky-phone-cta'
 import { PageContent } from './page-section'
 
 type MarketingPageShellProps = {
@@ -35,7 +36,7 @@ export default function MarketingPageShell({
       <main
         id="main-content"
         tabIndex={-1}
-        className="outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="pb-16 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:pb-0"
       >
         {children}
         {showContactCta ? (
@@ -45,6 +46,7 @@ export default function MarketingPageShell({
         ) : null}
       </main>
       <Footer suppressRealScout={footerSuppressRealScout} />
+      <StickyPhoneCTA />
     </div>
   )
 }

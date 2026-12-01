@@ -4,6 +4,9 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { trackPhoneClick, trackCTAClick } from './analytics-tracker'
+import CalendlyLinkWidget from './calendly-link-widget'
+import { CALENDLY_SHOWING_URL } from '@/lib/calendly'
 
 interface FloorPlan {
   id: string
@@ -175,11 +178,27 @@ export default function FloorPlans() {
                 </div>
               </div>
 
-              <div className="flex gap-2">
-                <Button variant="outline" className="min-h-10 flex-1">
-                  Request Info
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <Button asChild className={cn('min-h-11 flex-1 font-semibold')}>
+                  <a
+                    href="tel:7029034687"
+                    onClick={() => {
+                      trackPhoneClick('702-903-4687', `floor_plan_${plan.name}`)
+                      trackCTAClick(`Call about ${plan.name}`, 'floor_plans_card')
+                    }}
+                  >
+                    Call about {plan.name}
+                  </a>
                 </Button>
-                <Button className={cn('min-h-10 flex-1 font-semibold')}>View Details</Button>
+                <CalendlyLinkWidget
+                  text="Book a showing"
+                  url={CALENDLY_SHOWING_URL}
+                  medium={`floor_plan_${plan.name}`}
+                  className={cn(
+                    'inline-flex min-h-11 flex-1 items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-semibold text-foreground',
+                    'transition-colors hover:bg-muted',
+                  )}
+                />
               </div>
             </div>
           </div>

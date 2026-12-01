@@ -5,6 +5,7 @@ import ArroyoHubNav from '../../components/arroyo-hub-nav'
 import Overview from '../../components/overview'
 import RealScoutOfficeWidget from '../../components/realscout-office-widget'
 import CalendlyAfterListings from '../../components/calendly-after-listings'
+import HubEngagementCtas from '../../components/hub-engagement-ctas'
 import CommunityContentExpansion from '../../components/community-content-expansion'
 import CrossCommunityLinks from '../../components/cross-community-links'
 import MarketingPageShell from '../../components/marketing-page-shell'
@@ -68,16 +69,17 @@ export default function ArroyoOverviewPage() {
         title="Community Overview"
         subtitle="Century Communities townhomes in a 1,700-acre master plan—finishes, lifestyle, and what to expect when you buy new construction."
       >
-        <div className="mt-8 flex flex-wrap gap-4">
+        <HubEngagementCtas location="overview_hero" />
+        <div className="mt-4 flex flex-wrap gap-4">
           <Link
             href="/arroyo-at-skyeview/available-homes"
-            className="rounded-md bg-luxury-champagne px-5 py-2.5 text-sm font-medium text-luxury-navy transition-colors hover:bg-luxury-sand"
+            className="rounded-md border border-luxury-champagne/40 px-5 py-2.5 text-sm font-medium text-luxury-sand transition-colors hover:bg-luxury-champagne/10 hover:text-luxury-ivory"
           >
             View available homes
           </Link>
           <Link
             href="/arroyo-at-skyeview/floor-plans"
-            className="rounded-md border border-luxury-champagne/50 px-5 py-2.5 text-sm font-medium text-luxury-ivory transition-colors hover:bg-luxury-champagne/10"
+            className="rounded-md border border-luxury-champagne/40 px-5 py-2.5 text-sm font-medium text-luxury-sand transition-colors hover:bg-luxury-champagne/10 hover:text-luxury-ivory"
           >
             Compare floor plans
           </Link>
@@ -115,11 +117,11 @@ export default function ArroyoOverviewPage() {
         ]}
       />
       <CrossCommunityLinks currentCommunity="Arroyo at Skyeview" location="Skye Canyon" />
+      <CalendlyAfterListings />
       <RealScoutOfficeWidget
         heading="Browse Las Vegas area listings"
         description="Explore live MLS inventory while you learn Arroyo at Skyeview — Dr. Jan Duffy represents buyers, not the builder."
       />
-      <CalendlyAfterListings />
     </MarketingPageShell>
   )
 }

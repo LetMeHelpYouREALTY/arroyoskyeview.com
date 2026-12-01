@@ -42,7 +42,7 @@ export default function HomePage() {
       <HomepageStructuredData />
       <PurpleSaleBanner />
       <Header />
-      <main id="main-content" tabIndex={-1} className="outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+      <main id="main-content" tabIndex={-1} className="pb-16 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:pb-0">
         <LuxuryHero />
         <HyperlocalHighlights />
         <DrJanHero />

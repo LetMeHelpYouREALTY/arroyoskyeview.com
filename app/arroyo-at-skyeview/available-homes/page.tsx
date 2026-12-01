@@ -5,6 +5,7 @@ import AvailableHomes from '../../components/available-homes'
 import AlreadyTaken from '../../components/already-taken'
 import RealScoutOfficeWidget from '../../components/realscout-office-widget'
 import CalendlyAfterListings from '../../components/calendly-after-listings'
+import HubEngagementCtas from '../../components/hub-engagement-ctas'
 import MarketingPageShell from '../../components/marketing-page-shell'
 import PageSchemas from '../../components/page-schemas'
 import ProductSchemas from '../../components/product-schemas'
@@ -72,7 +73,9 @@ export default function ArroyoAvailableHomesPage() {
         eyebrow="Arroyo at Skyeview · Skye Canyon 89166"
         title="Available Homes"
         subtitle="Move-in ready townhomes on Grabill Spruce St with builder incentives and buyer representation from Dr. Jan Duffy."
-      />
+      >
+        <HubEngagementCtas location="available_homes_hero" />
+      </LuxuryPageHero>
       <ArroyoHubNav currentPath={PATH} />
       <PageContent>
         <AvailableHomes />
@@ -80,11 +83,11 @@ export default function ArroyoAvailableHomesPage() {
           <AlreadyTaken />
         </div>
       </PageContent>
+      <CalendlyAfterListings />
       <RealScoutOfficeWidget
         heading="Compare more Las Vegas MLS listings"
         description="After Arroyo inventory, browse live MLS options with Dr. Jan Duffy — she represents buyers, not the builder."
       />
-      <CalendlyAfterListings />
     </MarketingPageShell>
   )
 }

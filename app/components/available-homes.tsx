@@ -4,6 +4,9 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { trackPhoneClick, trackCTAClick } from './analytics-tracker'
+import CalendlyLinkWidget from './calendly-link-widget'
+import { CALENDLY_SHOWING_URL } from '@/lib/calendly'
 
 interface Home {
   id: string
@@ -95,29 +98,34 @@ const homes: Home[] = [
 
 type SortOption = 'price-low' | 'price-high' | 'sqft-low' | 'sqft-high' | 'completion'
 
+function sortHomes(list: Home[], option: SortOption): Home[] {
+  return [...list].sort((a, b) => {
+    switch (option) {
+      case 'price-low':
+        return a.price - b.price
+      case 'price-high':
+        return b.price - a.price
+      case 'sqft-low':
+        return a.sqft - b.sqft
+      case 'sqft-high':
+        return b.sqft - a.sqft
+      case 'completion':
+        return a.completion.localeCompare(b.completion)
+      default: {
+        const _exhaustive: never = option
+        return _exhaustive
+      }
+    }
+  })
+}
+
 export default function AvailableHomes() {
   const [sortBy, setSortBy] = useState<SortOption>('price-low')
-  const [sortedHomes, setSortedHomes] = useState(homes)
+  const [sortedHomes, setSortedHomes] = useState(() => sortHomes(homes, 'price-low'))
 
   const handleSort = (option: SortOption) => {
     setSortBy(option)
-    const sorted = [...homes].sort((a, b) => {
-      switch (option) {
-        case 'price-low':
-          return a.price - b.price
-        case 'price-high':
-          return b.price - a.price
-        case 'sqft-low':
-          return a.sqft - b.sqft
-        case 'sqft-high':
-          return b.sqft - a.sqft
-        case 'completion':
-          return a.completion.localeCompare(b.completion)
-        default:
-          return 0
-      }
-    })
-    setSortedHomes(sorted)
+    setSortedHomes(sortHomes(homes, option))
   }
 
   const formatPrice = (price: number) => {
@@ -149,16 +157,24 @@ export default function AvailableHomes() {
         </div>
       </div>
 
-      <div className="mb-6 rounded-lg border border-border bg-primary/5 border-l-4 border-l-primary p-4">
-        <p className="text-sm text-foreground">
-          <strong>Buy online today!</strong> Lock in your new construction home at Arroyo at Skyeview Homes or other Skye Canyon communities through the convenient and completely online{' '}
-          <strong>Buy Now</strong> process with expert buyer representation from Dr. Jan Duffy.
+      <div className="mb-6 rounded-lg border border-luxury-champagne/40 border-l-4 border-l-luxury-champagne bg-luxury-navy/5 p-4 sm:p-5">
+        <p className="text-sm leading-relaxed text-foreground sm:text-base">
+          <strong className="font-semibold text-foreground">5 move-in ready homes</strong> on
+          Grabill Spruce St — from $392,640. Dr. Jan Duffy represents you, not the builder. Call{' '}
+          <a
+            href="tel:7029034687"
+            className="font-semibold text-primary underline-offset-2 hover:underline"
+            onClick={() => trackPhoneClick('702-903-4687', 'available_homes_intro')}
+          >
+            (702) 903-4687
+          </a>{' '}
+          or book a showing before the next lot goes pending.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {sortedHomes.map((home) => (
-          <div
+          <article
             key={home.id}
             className="surface-elevated overflow-hidden transition hover:shadow-md"
           >
@@ -168,7 +184,7 @@ export default function AvailableHomes() {
                   src={home.image}
                   alt={`${home.floorPlan} floor plan at ${home.address}`}
                   fill
-                  className="object-cover"
+                  className="object-cover transition duration-500 hover:scale-[1.03]"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement
@@ -176,24 +192,29 @@ export default function AvailableHomes() {
                   }}
                 />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center text-muted-foreground" aria-hidden>
-                  <svg className="w-16 h-16" fill="currentColor" viewBox="0 0 20 20">
+                <div
+                  className="absolute inset-0 flex items-center justify-center text-muted-foreground"
+                  aria-hidden
+                >
+                  <svg className="h-16 w-16" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
                   </svg>
                 </div>
               )}
+              <span className="absolute left-3 top-3 rounded-sm bg-luxury-navy/90 px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-luxury-champagne">
+                {home.completion}
+              </span>
             </div>
             <div className="p-6">
               <div className="mb-4">
                 <h3 className="mb-1 text-xl font-bold text-foreground">{home.address}</h3>
                 <p className="text-sm text-muted-foreground">Lot {home.lot}</p>
-                <p className="text-sm text-muted-foreground">Est. Completion: {home.completion}</p>
               </div>
-              
+
               <div className="mb-4">
                 <p className="mb-2 text-lg font-semibold text-primary">{home.floorPlan}</p>
-                <p className="mb-2 text-2xl font-bold text-foreground">{formatPrice(home.price)}</p>
-                <p className="text-sm text-muted-foreground">Contact for monthly payment estimate</p>
+                <p className="mb-1 text-2xl font-bold text-foreground">{formatPrice(home.price)}</p>
+                <p className="text-sm text-muted-foreground">Ask Dr. Jan for payment scenarios</p>
               </div>
 
               <div className="mb-4 grid grid-cols-2 gap-2 text-sm">
@@ -218,9 +239,9 @@ export default function AvailableHomes() {
               {home.features.length > 0 && (
                 <div className="mb-4">
                   <div className="flex flex-wrap gap-2">
-                    {home.features.map((feature, idx) => (
+                    {home.features.map((feature) => (
                       <span
-                        key={idx}
+                        key={feature}
                         className="rounded bg-muted px-2 py-1 text-xs text-muted-foreground"
                       >
                         {feature}
@@ -230,17 +251,32 @@ export default function AvailableHomes() {
                 </div>
               )}
 
-              <div className="flex gap-2">
-                <Button className={cn('min-h-10 flex-1 font-semibold')}>Buy Now</Button>
-                <Button variant="outline" className="min-h-10 flex-1">
-                  View Details
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <Button asChild className={cn('min-h-11 flex-1 font-semibold')}>
+                  <a
+                    href="tel:7029034687"
+                    onClick={() => {
+                      trackPhoneClick('702-903-4687', `home_card_${home.lot}`)
+                      trackCTAClick(`Call about ${home.address}`, 'available_homes_card')
+                    }}
+                  >
+                    Call about this home
+                  </a>
                 </Button>
+                <CalendlyLinkWidget
+                  text="Book a showing"
+                  url={CALENDLY_SHOWING_URL}
+                  medium={`home_card_${home.lot}`}
+                  className={cn(
+                    'inline-flex min-h-11 flex-1 items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-semibold text-foreground',
+                    'transition-colors hover:bg-muted',
+                  )}
+                />
               </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>
   )
 }
-

@@ -4,6 +4,7 @@ import ArroyoHubNav from '../../components/arroyo-hub-nav'
 import FloorPlans from '../../components/floor-plans'
 import RealScoutOfficeWidget from '../../components/realscout-office-widget'
 import CalendlyAfterListings from '../../components/calendly-after-listings'
+import HubEngagementCtas from '../../components/hub-engagement-ctas'
 import MarketingPageShell from '../../components/marketing-page-shell'
 import PageSchemas from '../../components/page-schemas'
 import ProductSchemas from '../../components/product-schemas'
@@ -67,16 +68,18 @@ export default function ArroyoFloorPlansPage() {
         eyebrow="Arroyo at Skyeview · Skye Canyon 89166"
         title="Floor Plans"
         subtitle="Beverly, Captiva, and Delray townhome layouts—compare square footage, bedrooms, and end-unit options."
-      />
+      >
+        <HubEngagementCtas location="floor_plans_hero" />
+      </LuxuryPageHero>
       <ArroyoHubNav currentPath={PATH} />
       <PageContent>
         <FloorPlans />
       </PageContent>
+      <CalendlyAfterListings />
       <RealScoutOfficeWidget
         heading="See live homes that match these plans"
         description="Compare Arroyo floor plans above, then browse MLS listings with buyer representation from Dr. Jan Duffy."
       />
-      <CalendlyAfterListings />
     </MarketingPageShell>
   )
 }
